@@ -1,7 +1,7 @@
 # データモデル
 
 > URIAGE のデータ構造（現状）をまとめたドキュメントです。
-> 対象ブランチ: `feat/ogp`（= `main`, commit `7bd0010`）時点のコード
+> 対象ブランチ: `feat/data-model-fix` 時点のコード
 
 ## 全体像
 
@@ -39,8 +39,6 @@ erDiagram
         Decimal  inventoryPackagingCost  "在庫資材から充当した梱包費（default 0）"
         Decimal  otherCosts              "その他費用"
         Date     soldAt                  "販売日"
-        String   tags                    "タグ（Optional・カンマ区切り）"
-        String   memo                    "メモ（Optional）"
         String   sourceURL               "メルカリ商品URL（Optional）"
     }
 
@@ -50,7 +48,6 @@ erDiagram
         String   type               "種類（梱包材 / 切手・送料 / その他）"
         Decimal  totalCost          "購入総額"
         Int      quantity           "購入数量"
-        Int      remainingQuantity  "残数量"
         Date     purchaseDate       "購入日"
         String   notes              "メモ（Optional）"
     }
@@ -100,8 +97,6 @@ flowchart LR
 | `inventoryPackagingCost` | `Decimal` | – | `0` | 梱包費のうち、在庫資材から充当した分 |
 | `otherCosts` | `Decimal` | – | `0` | その他費用 |
 | `soldAt` | `Date` | – | `Date()` | 販売日 |
-| `tags` | `String` | ✓ | `nil` | タグ（カンマ区切りの文字列） |
-| `memo` | `String` | ✓ | `nil` | メモ |
 | `sourceURL` | `String` | ✓ | `nil` | メルカリ商品URL（保存時に `https://jp.mercari.com/item/m…` の形に正規化） |
 
 #### 計算プロパティ（保存しない）
@@ -125,7 +120,6 @@ flowchart LR
 | `title`, `salePrice`, `purchaseCost`, `shippingCost`, `platformFee`, `soldAt`, `sourceURL` | フォームの入力値 |
 | `quantity` | 常に `1` |
 | `packagingCost`, `inventoryPackagingCost`, `otherCosts` | 常に `0` |
-| `tags`, `memo` | フォームに入力欄がなく、更新されない |
 
 `platformFee` の初期値は「販売価格 × 手数料率（`defaultMercariFeeRate`）」を四捨五入した値です。`shippingCost` は送料計算画面で選んだ配送方法の料金を入れることもできます。
 
@@ -146,7 +140,6 @@ flowchart LR
 | `type` | `String` | – | `"梱包材"` | 種類（下表） |
 | `totalCost` | `Decimal` | – | – | 購入総額（＝ 単価 × 数量） |
 | `quantity` | `Int` | – | – | 購入数量 |
-| `remainingQuantity` | `Int` | – | `0` | 残数量 |
 | `purchaseDate` | `Date` | – | `Date()` | 購入日 |
 | `notes` | `String` | ✓ | `nil` | メモ |
 
@@ -170,7 +163,6 @@ flowchart LR
 #### 現状の書き込み仕様
 
 - フォームでは「単価」と「数量」を入力し、`totalCost = 単価 × 数量` として保存します
-- 新規作成時・編集時ともに `remainingQuantity` には `quantity` と同じ値を入れます。販売時に残数量を減らす処理はありません
 
 ---
 
@@ -216,7 +208,6 @@ flowchart LR
 | `currencyCode` | `String` | `"JPY"` | 金額表示を行う各画面 |
 | `defaultMercariFeeRate` | `Double` | `0.10` | `SoldItemFormView`（手数料の自動計算） |
 | `defaultShippingCost` | `Double` | `0.0` | `SoldItemFormView`（送料の初期値） |
-| `defaultPackagingCost` | `Double` | `0.0` | キーの定義のみで、参照箇所なし |
 
 いずれも `@AppStorage` で読み込んでいます。現状、これらの値を変更する設定画面はないため、実際には常にデフォルト値が使われます。
 

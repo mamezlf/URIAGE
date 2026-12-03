@@ -21,8 +21,6 @@ final class SoldItem {
     var inventoryPackagingCost: Decimal = 0
     var otherCosts: Decimal
     var soldAt: Date
-    var tags: String?
-    var memo: String?
     var sourceURL: String?
 
     init(
@@ -37,8 +35,6 @@ final class SoldItem {
         inventoryPackagingCost: Decimal = 0,
         otherCosts: Decimal = 0,
         soldAt: Date = Date(),
-        tags: String? = nil,
-        memo: String? = nil,
         sourceURL: String? = nil
     ) {
         self.id = id
@@ -52,8 +48,6 @@ final class SoldItem {
         self.inventoryPackagingCost = inventoryPackagingCost
         self.otherCosts = otherCosts
         self.soldAt = soldAt
-        self.tags = tags
-        self.memo = memo
         self.sourceURL = sourceURL
     }
 
@@ -100,9 +94,7 @@ extension SoldItem {
         shippingCost: 210,
         platformFee: 300,
         packagingCost: 0,
-        otherCosts: 0,
-        tags: "サンプル, メルカリ",
-        memo: "販売記録のサンプル"
+        otherCosts: 0
     )
 }
 #endif

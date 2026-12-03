@@ -131,7 +131,6 @@ struct SupplyItemFormView: View {
             originalItem.type = type
             originalItem.totalCost = totalCostValue
             originalItem.quantity = quantityValue
-            originalItem.remainingQuantity = quantityValue
             originalItem.purchaseDate = purchaseDate
             originalItem.notes = trimmedNotes
         } else {
@@ -140,7 +139,6 @@ struct SupplyItemFormView: View {
                 type: type,
                 totalCost: totalCostValue,
                 quantity: quantityValue,
-                remainingQuantity: quantityValue,
                 purchaseDate: purchaseDate,
                 notes: trimmedNotes
             )
