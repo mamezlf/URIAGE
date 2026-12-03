@@ -41,3 +41,6 @@ fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output/
 
+
+# Local-only docs (not pushed to GitHub)
+DATA_MODEL.md
