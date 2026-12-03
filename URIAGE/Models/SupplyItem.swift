@@ -15,7 +15,6 @@ final class SupplyItem {
     var type: String
     var totalCost: Decimal
     var quantity: Int
-    var remainingQuantity: Int
     var purchaseDate: Date
     var notes: String?
 
@@ -25,7 +24,6 @@ final class SupplyItem {
         type: String = SupplyItemType.packaging,
         totalCost: Decimal,
         quantity: Int,
-        remainingQuantity: Int = 0,
         purchaseDate: Date = Date(),
         notes: String? = nil
     ) {
@@ -34,7 +32,6 @@ final class SupplyItem {
         self.type = type
         self.totalCost = totalCost
         self.quantity = quantity
-        self.remainingQuantity = remainingQuantity
         self.purchaseDate = purchaseDate
         self.notes = notes
     }

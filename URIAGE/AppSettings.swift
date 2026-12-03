@@ -10,14 +10,12 @@ import Foundation
 enum AppSettingsKey {
     static let defaultMercariFeeRate = "defaultMercariFeeRate"
     static let defaultShippingCost = "defaultShippingCost"
-    static let defaultPackagingCost = "defaultPackagingCost"
     static let currencyCode = "currencyCode"
 }
 
 enum AppDefaults {
     static let mercariFeeRate = 0.10
     static let shippingCost = 0.0
-    static let packagingCost = 0.0
     static let currencyCode = "JPY"
 }
 
